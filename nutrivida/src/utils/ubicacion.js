@@ -1,11 +1,11 @@
 // Ubicación de la clínica y cálculos para el mapa (funciones puras, fáciles de probar).
-// La dirección es la que usa el sitio en el pie de página. Las coordenadas son aproximadas:
+// La dirección es la que usa el sitio en el pie de página. Coordenadas de Av. Alemania según OpenStreetMap:
 // revisarlas en el mapa si la clínica cambia de dirección.
 export const CLINICA = {
   nombre: 'Clínica Nutricional NutriVida',
   direccion: 'Av. Alemania 0450, Of. 302 - Temuco, Región de La Araucanía',
-  lat: -38.7353,
-  lng: -72.6108,
+  lat: -38.7316,
+  lng: -72.6206,
 };
 
 // Distancia en línea recta entre dos puntos (fórmula de Haversine), en kilómetros con un decimal

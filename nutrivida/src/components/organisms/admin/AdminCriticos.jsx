@@ -52,8 +52,8 @@ export const AdminCriticos = () => {
           <p className="small">
             {criticos.length === 0
               ? 'Ningún nutricionista está en situación crítica en el período.'
-              : `${criticos.length} nutricionista(s) en situación crítica`}
-            {' '}· crítico = {reporte.umbralBloquesLibres} bloques libres o menos, u ocupación de {reporte.umbralOcupacion} % o más
+              : `${criticos.length} nutricionista(s) en situación crítica.`}
+            {' '}Se considera crítico con {reporte.umbralBloquesLibres} bloques libres o menos, u ocupación de {reporte.umbralOcupacion} % o más
             {' '}({reporte.desde} al {reporte.hasta}).
           </p>
           <div className="list-group">
