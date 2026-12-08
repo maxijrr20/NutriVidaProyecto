@@ -256,8 +256,8 @@ npm.cmd run test:run
 Actualmente, la suite cuenta con:
 
 ```text
-17 archivos de prueba
-49 pruebas
+22 archivos de prueba
+77 pruebas
 ```
 
 | Archivo | Pruebas | Qué verifica |
@@ -270,6 +270,11 @@ Actualmente, la suite cuenta con:
 | `utils/ubicacion.test.js` | 2 | Distancia entre dos puntos (Haversine) y enlace de la ruta en Google Maps con y sin origen |
 | `components/organisms/MapaClinica.test.jsx` | 3 | Mapa centrado en la clínica (Leaflet simulado); con permiso de ubicación muestra la distancia y agrega el origen a la ruta; sin permiso lo explica |
 | `components/organisms/MensajeContactoForm.test.jsx` | 3 | Errores con el formulario vacío; con datos válidos arma el correo para la clínica; reglas de correo, teléfono y largo del mensaje |
+| `pages/LoginPage.test.jsx` | 4 | El ADMIN entra al panel y el NUTRICIONISTA a su agenda; vuelve a la página protegida que se pidió; error 401 sin crear sesión |
+| `pages/RegistroPage.test.jsx` | 4 | Validaciones en el navegador sin llamar al backend; registro exitoso; RUT repetido (409) junto al campo; backend sin respuesta |
+| `components/RutaPrivada.test.jsx` | 4 | Sin sesión → login; rol sin permiso → `/sin-permiso`; rol correcto → contenido; token vencido = sin sesión |
+| `components/organisms/admin/AdminUsuarios.test.jsx` | 5 | Listar (sin desactivar la propia cuenta); crear con rol; validación y error 409; editar sin cambiar el RUT; desactivar con confirmación |
+| `pages/PaginasPublicas.test.jsx` | 11 | Inicio, servicios, destacados, nosotros y blog con menú y pie; detalle de categoría y de artículo; ubicación; confirmación y resultado de la solicitud; página 403; página 404 |
 | `components/ValidadorSesion.test.jsx` | 2 | Sin sesión muestra la app; con sesión espera `/api/v1/auth/me` y entra sin sesión si el token fue rechazado |
 | `services/citasService.test.js` | 4 | Cuerpo de la solicitud de cita, error 409, token en `/api/v1/citas`, catálogo público sin token |
 | `services/serviciosService.test.js` | 3 | Funciones del catálogo de respaldo |
@@ -300,7 +305,18 @@ En Windows:
 npm.cmd run test:cov
 ```
 
-El reporte se muestra en la terminal y en formato HTML en `nutrivida/coverage/index.html` (esta carpeta no se sube al repositorio).
+El reporte se muestra en la terminal, en HTML (`nutrivida/coverage/index.html`) y como resumen JSON (`coverage/coverage-summary.json`); la carpeta `coverage` no se sube al repositorio.
+
+Resultado al 08/12/2026 (77 pruebas, 22 archivos, todas aprobadas):
+
+| Métrica | Cubierto | Total | Cobertura |
+|---|---|---|---|
+| Líneas | 811 | 1.171 | 69,25 % |
+| Sentencias | 883 | 1.320 | 66,89 % |
+| Funciones | 236 | 400 | 59,00 % |
+| Ramas | 546 | 970 | 56,28 % |
+
+Antes de esta actualización la cobertura de líneas era 46,96 % (49 pruebas). El detalle por archivo y el análisis están en el documento de cobertura del testing.
 
 ---
 
