@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 export const FooterNutriVida = () => {
   return (
     <footer className="footer-completo">
@@ -21,6 +23,7 @@ export const FooterNutriVida = () => {
         <section>
           <h3>Ubicación</h3>
           <p>Av. Alemania 0450, Of. 302 - Temuco, Región de La Araucanía</p>
+          <p><Link to="/ubicacion">Ver mapa y cómo llegar</Link></p>
         </section>
       </div>
 
