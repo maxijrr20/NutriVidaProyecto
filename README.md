@@ -256,8 +256,8 @@ npm.cmd run test:run
 Actualmente, la suite cuenta con:
 
 ```text
-22 archivos de prueba
-77 pruebas
+24 archivos de prueba
+86 pruebas
 ```
 
 | Archivo | Pruebas | Qué verifica |
@@ -275,6 +275,8 @@ Actualmente, la suite cuenta con:
 | `components/RutaPrivada.test.jsx` | 4 | Sin sesión → login; rol sin permiso → `/sin-permiso`; rol correcto → contenido; token vencido = sin sesión |
 | `components/organisms/admin/AdminUsuarios.test.jsx` | 5 | Listar (sin desactivar la propia cuenta); crear con rol; validación y error 409; editar sin cambiar el RUT; desactivar con confirmación |
 | `pages/PaginasPublicas.test.jsx` | 11 | Inicio, servicios, destacados, nosotros y blog con menú y pie; detalle de categoría y de artículo; ubicación; confirmación y resultado de la solicitud; página 403; página 404 |
+| `pages/FichaPacientePage.test.jsx` | 6 | Ficha, mediciones y plan vigente del paciente; aviso con 403; registrar una medición sin enviar el IMC; validaciones de mediciones y planes |
+| `pages/MiProgresoPage.test.jsx` | 3 | Peso actual, variación desde el inicio y plan vigente pidiendo solo sus datos; aviso sin mediciones; cálculo de la variación |
 | `components/ValidadorSesion.test.jsx` | 2 | Sin sesión muestra la app; con sesión espera `/api/v1/auth/me` y entra sin sesión si el token fue rechazado |
 | `services/citasService.test.js` | 4 | Cuerpo de la solicitud de cita, error 409, token en `/api/v1/citas`, catálogo público sin token |
 | `services/serviciosService.test.js` | 3 | Funciones del catálogo de respaldo |
@@ -307,7 +309,7 @@ npm.cmd run test:cov
 
 El reporte se muestra en la terminal, en HTML (`nutrivida/coverage/index.html`) y como resumen JSON (`coverage/coverage-summary.json`); la carpeta `coverage` no se sube al repositorio.
 
-Resultado al 08/12/2026 (77 pruebas, 22 archivos, todas aprobadas):
+Resultado al 08/12/2026 (77 pruebas, 22 archivos, todas aprobadas; el 10/12/2026, con las pruebas de la ficha clínica, la suite tiene 86 pruebas en 24 archivos, todas aprobadas):
 
 | Métrica | Cubierto | Total | Cobertura |
 |---|---|---|---|
