@@ -29,6 +29,7 @@ import PerfilPage from './pages/PerfilPage';
 import RutaPrivada from './components/RutaPrivada';
 import SinPermisoPage from './pages/SinPermisoPage';
 import NoEncontradoPage from './pages/NoEncontradoPage';
+import UbicacionPage from './pages/UbicacionPage';
 
 function App() {
   return (
@@ -85,6 +86,12 @@ function App() {
           <Route
             path="/blog/:id"
             element={<BlogDetallePage />}
+          />
+
+          {/* Ubicación (mapa) y formulario de contacto: pública */}
+          <Route
+            path="/ubicacion"
+            element={<UbicacionPage />}
           />
 
           {/* Agendamiento: exige sesión (cualquier rol) */}

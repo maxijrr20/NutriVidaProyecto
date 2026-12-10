@@ -11,6 +11,7 @@ const ENLACES = [
   { to: '/categorias', texto: 'Categorías' },
   { to: '/nosotros', texto: 'Nosotros' },
   { to: '/blog', texto: 'Blog' },
+  { to: '/ubicacion', texto: 'Ubicación' },
   { to: '/contacto', texto: 'Agendar Cita' },
 ];
 

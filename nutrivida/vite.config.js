@@ -31,7 +31,7 @@ export default defineConfig({
     css: false, // no procesa CSS en las pruebas (más rápido)
     coverage: {
       provider: 'v8',
-      reporter: ['text', 'html'], // tabla en la terminal + reporte HTML en /coverage
+      reporter: ['text', 'html', 'json-summary'], // tabla en la terminal + reporte HTML y resumen JSON en /coverage
       include: ['src/**/*.{js,jsx}'],
       exclude: ['src/main.jsx', 'src/test-utils.jsx', 'src/setupTests.js', 'src/**/*.test.{js,jsx}'],
     },

@@ -47,7 +47,8 @@ Todos los datos (usuarios, catálogo y solicitudes de cita) se guardan en **Post
 - Servicios destacados.
 - Sección Nosotros.
 - Blog con al menos dos publicaciones y vista de detalle.
-- Información de contacto.
+- Página **Ubicación y contacto** (`/ubicacion`): mapa interactivo con Leaflet centrado en la clínica (Av. Alemania 0450, Temuco), botón "Cómo llegar desde mi ubicación" (marca dónde está la persona y la distancia) y enlace con la ruta en Google Maps.
+- Formulario de contacto validado (nombre, correo, teléfono chileno opcional y mensaje de 10 a 500 caracteres): al enviarlo abre el correo de la persona con el mensaje listo para contacto@nutrivida.cl.
 - Información del equipo de nutricionistas.
 - Página 404 para direcciones que no existen.
 
@@ -146,6 +147,7 @@ El estado compartido (catálogo y solicitudes de cita) vive en `ServiciosContext
 - Context API
 - Hooks de React
 - Axios (cliente HTTP hacia la API REST del backend, con interceptores para el JWT y los errores)
+- Leaflet + OpenStreetMap (mapa interactivo de la clínica)
 - Vitest
 - Testing Library
 - Jest DOM
@@ -254,8 +256,8 @@ npm.cmd run test:run
 Actualmente, la suite cuenta con:
 
 ```text
-14 archivos de prueba
-41 pruebas
+24 archivos de prueba
+86 pruebas
 ```
 
 | Archivo | Pruebas | Qué verifica |
@@ -265,6 +267,16 @@ Actualmente, la suite cuenta con:
 | `services/reportesService.test.js` | 3 | Ruta y parámetros de `/api/v1/reportes/atenciones` con el token, 403 para un rol que no es ADMIN, fechas locales y período por defecto |
 | `components/organisms/admin/AdminReportes.test.jsx` | 4 | Tasa de inasistencia, meses y nutricionistas desde el backend; filtro por fechas; no consulta si "hasta" es anterior a "desde"; ingresos del período |
 | `components/organisms/admin/AdminCriticos.test.jsx` | 3 | Crítico en rojo con su motivo; cambiar a 7 días vuelve a consultar; error si el backend no responde |
+| `utils/ubicacion.test.js` | 2 | Distancia entre dos puntos (Haversine) y enlace de la ruta en Google Maps con y sin origen |
+| `components/organisms/MapaClinica.test.jsx` | 3 | Mapa centrado en la clínica (Leaflet simulado); con permiso de ubicación muestra la distancia y agrega el origen a la ruta; sin permiso lo explica |
+| `components/organisms/MensajeContactoForm.test.jsx` | 3 | Errores con el formulario vacío; con datos válidos arma el correo para la clínica; reglas de correo, teléfono y largo del mensaje |
+| `pages/LoginPage.test.jsx` | 4 | El ADMIN entra al panel y el NUTRICIONISTA a su agenda; vuelve a la página protegida que se pidió; error 401 sin crear sesión |
+| `pages/RegistroPage.test.jsx` | 4 | Validaciones en el navegador sin llamar al backend; registro exitoso; RUT repetido (409) junto al campo; backend sin respuesta |
+| `components/RutaPrivada.test.jsx` | 4 | Sin sesión → login; rol sin permiso → `/sin-permiso`; rol correcto → contenido; token vencido = sin sesión |
+| `components/organisms/admin/AdminUsuarios.test.jsx` | 5 | Listar (sin desactivar la propia cuenta); crear con rol; validación y error 409; editar sin cambiar el RUT; desactivar con confirmación |
+| `pages/PaginasPublicas.test.jsx` | 11 | Inicio, servicios, destacados, nosotros y blog con menú y pie; detalle de categoría y de artículo; ubicación; confirmación y resultado de la solicitud; página 403; página 404 |
+| `pages/FichaPacientePage.test.jsx` | 6 | Ficha, mediciones y plan vigente del paciente; aviso con 403; registrar una medición sin enviar el IMC; validaciones de mediciones y planes |
+| `pages/MiProgresoPage.test.jsx` | 3 | Peso actual, variación desde el inicio y plan vigente pidiendo solo sus datos; aviso sin mediciones; cálculo de la variación |
 | `components/ValidadorSesion.test.jsx` | 2 | Sin sesión muestra la app; con sesión espera `/api/v1/auth/me` y entra sin sesión si el token fue rechazado |
 | `services/citasService.test.js` | 4 | Cuerpo de la solicitud de cita, error 409, token en `/api/v1/citas`, catálogo público sin token |
 | `services/serviciosService.test.js` | 3 | Funciones del catálogo de respaldo |
@@ -295,7 +307,18 @@ En Windows:
 npm.cmd run test:cov
 ```
 
-El reporte se muestra en la terminal y en formato HTML en `nutrivida/coverage/index.html` (esta carpeta no se sube al repositorio).
+El reporte se muestra en la terminal, en HTML (`nutrivida/coverage/index.html`) y como resumen JSON (`coverage/coverage-summary.json`); la carpeta `coverage` no se sube al repositorio.
+
+Resultado al 08/12/2026 (77 pruebas, 22 archivos, todas aprobadas; el 10/12/2026, con las pruebas de la ficha clínica, la suite tiene 86 pruebas en 24 archivos, todas aprobadas):
+
+| Métrica | Cubierto | Total | Cobertura |
+|---|---|---|---|
+| Líneas | 811 | 1.171 | 69,25 % |
+| Sentencias | 883 | 1.320 | 66,89 % |
+| Funciones | 236 | 400 | 59,00 % |
+| Ramas | 546 | 970 | 56,28 % |
+
+Antes de esta actualización la cobertura de líneas era 46,96 % (49 pruebas). El detalle por archivo y el análisis están en el documento de cobertura del testing.
 
 ---
 
